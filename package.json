@@ -1,0 +1,28 @@
+{
+  "name": "intebwio-desktop",
+  "version": "0.1.0",
+  "description": "Intebwio desktop port (Windows/Linux/macOS) — native shell over the web app",
+  "author": "Fenix Return",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.intebwio.desktop",
+    "productName": "Intebwio",
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "renderer/**", "assets/**"],
+    "linux": { "target": ["AppImage"], "category": "Network" },
+    "win": { "target": ["nsis"] },
+    "mac": { "target": ["dmg"], "category": "public.app-category.productivity" }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
